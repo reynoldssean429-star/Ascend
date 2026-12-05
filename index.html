@@ -24,6 +24,7 @@
   <p class="lead">Your training, your numbers, your progression. ASCEND brings your powerlifting training tools together in one place.</p>
   <div class="actions"><button class="btn primary" id="installBtn">Install ASCEND</button><a class="btn secondary" href="app.html">Open the app</a></div>
   <div class="micro" id="installHint">Free to install · No app-store account needed</div>
+  <div class="note" id="installStatus" role="status" aria-live="polite" style="max-width:560px;margin:14px auto 0">Tap <b>Install ASCEND</b> and we'll show the quickest method for your device.</div>
   <div class="preview" aria-label="ASCEND app preview"><div class="preview-head"><div class="preview-logo">ASCEND</div><div class="tag">STRENGTH OVER TIME</div></div><div style="font-size:12px;color:var(--muted);font-weight:800">YOUR STRENGTH OVERVIEW</div><div class="stats"><div class="stat"><small>SQUAT</small><strong>—</strong></div><div class="stat"><small>BENCH</small><strong>—</strong></div><div class="stat"><small>DEADLIFT</small><strong>—</strong></div></div><div class="preview-foot"><span>Build your block</span><span>Log your work →</span></div></div>
 </section>
 <section class="wrap section" id="features"><h2>Everything in one place.</h2><p class="sub">Practical tools to organise training, keep a record of your work and plan for competition.</p><div class="features">
@@ -38,10 +39,65 @@
 </main>
 <footer><div class="wrap">ASCEND · Powerlifting training and progression<br><span>Free to install. Keep showing up.</span></div></footer>
 <script>
-let deferredPrompt=null;const installBtn=document.getElementById('installBtn');const hint=document.getElementById('installHint');
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;installBtn.classList.remove('hidden');hint.textContent='Install ASCEND directly on your device.';});
-installBtn.addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else{document.getElementById('install').scrollIntoView({behavior:'smooth'});hint.textContent='Use the instructions below for your device. On iPhone or iPad, open this page in Safari.';}});
-window.addEventListener('appinstalled',()=>{installBtn.textContent='ASCEND installed';installBtn.disabled=true;hint.textContent='You’re all set. Find ASCEND on your Home Screen.';});
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+let deferredPrompt=null;
+const installBtn=document.getElementById('installBtn');
+const hint=document.getElementById('installHint');
+const status=document.getElementById('installStatus');
+const ua=navigator.userAgent||'';
+const isAppleMobile=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+if(isStandalone){
+  installBtn.textContent='ASCEND is installed';
+  installBtn.disabled=true;
+  hint.textContent='You’re all set. Open ASCEND from your Home Screen.';
+  status.textContent='ASCEND is already installed on this device.';
+}else if(isAppleMobile){
+  installBtn.textContent='Add ASCEND to Home Screen';
+  status.innerHTML='On iPhone/iPad, Apple requires one quick confirmation in Safari. Tap the button for the exact steps.';
+}else{
+  installBtn.textContent='Install ASCEND';
+}
+
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredPrompt=event;
+  if(!isAppleMobile&&!isStandalone){
+    installBtn.textContent='Install ASCEND';
+    status.textContent='Your device supports direct installation. Tap Install ASCEND and confirm.';
+  }
+});
+
+installBtn.addEventListener('click',async()=>{
+  if(isStandalone)return;
+  if(isAppleMobile){
+    status.innerHTML='<b>1.</b> Open this page in <b>Safari</b> (not an in-app browser).<br><b>2.</b> Tap the <b>Share</b> icon at the bottom of Safari.<br><b>3.</b> Scroll down and tap <b>Add to Home Screen</b>.<br><b>4.</b> Tap <b>Add</b> in the top-right corner.<br><br>ASCEND will then appear on your Home Screen like an app.';
+    document.getElementById('install').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const choice=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(choice&&choice.outcome==='accepted'){
+      status.textContent='Installation accepted. ASCEND should appear on your Home Screen.';
+    }else{
+      status.textContent='No problem. You can install later from your browser menu using Install app or Add to Home screen.';
+    }
+  }else{
+    status.textContent='Open this page in Chrome, tap the three-dot menu (⋮), then choose Install app or Add to Home screen.';
+    document.getElementById('install').scrollIntoView({behavior:'smooth'});
+  }
+});
+
+window.addEventListener('appinstalled',()=>{
+  installBtn.textContent='ASCEND installed';
+  installBtn.disabled=true;
+  hint.textContent='You’re all set. Find ASCEND on your Home Screen.';
+  status.textContent='ASCEND is installed. Open it from your Home Screen.';
+});
+if('serviceWorker'in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 </script>
 </body></html>
