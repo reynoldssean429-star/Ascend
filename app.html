@@ -44,7 +44,7 @@ input,select{width:100%;background:#0c120e;color:white;border:1px solid var(--li
 <div class="panel"><h2>Starting strength</h2><p class="muted small">Enter your current estimated one-rep maxes.</p><div class="row">
 <div><label>Squat (kg)<input id="squatInput" type="number" value="120"></label></div><div><label>Bench (kg)<input id="benchInput" type="number" value="60"></label></div><div><label>Deadlift (kg)<input id="deadInput" type="number" value="170"></label></div></div><button class="secondary" style="width:100%;margin-top:12px" onclick="saveLifts()">SAVE STRENGTH FIGURES</button></div>
 
-<div class="panel"><div class="eyebrow">OUR PROMISE</div><h2 style="margin-top:8px">We don't charge you to get stronger.</h2><p class="small muted" style="margin-bottom:0">Personalised programming, adaptive coaching, exercise selection and standard strength/PR tracking stay free.</p></div>
+<div class="panel" style="border-color:#59753c"><div class="eyebrow" style="color:var(--green)">PUBLIC BETA · TRAIN SMART</div><h2>Review every session</h2><p class="small muted" style="margin-bottom:0">ASCEND generates a starting programme, not a medical or coaching assessment. Check exercise choices and loads, use weights you can control, and adjust or stop if something feels wrong.</p></div>\n<div class="panel"><div class="eyebrow">OUR PROMISE</div><h2 style="margin-top:8px">We don't charge you to get stronger.</h2><p class="small muted" style="margin-bottom:0">Personalised programming, adaptive coaching, exercise selection and standard strength/PR tracking stay free.</p></div>
 </section>
 <section id="training" class="hidden"><div class="page-heading"><div><div class="eyebrow">YOUR PROGRAMME</div><h1>Training block</h1></div><button class="help-btn" onclick="openHelp('training')" aria-label="Help with Training">?</button></div>
 <div class="panel"><div class="eyebrow">CHOOSE YOUR STARTING BLOCK</div><label>Training block<select id="blockType"><option value="volume">Volume block</option><option value="strength">Strength block</option></select></label><p class="small muted" id="blockDescription">Volume emphasis: build work capacity with more moderate-load training.</p><div class="eyebrow" style="margin-top:14px">BLOCK SETTINGS</div><div class="row"><div><label>Priority lift<select id="focus"><option>Bench</option><option>Squat</option><option>Deadlift</option><option>All three</option></select></label></div><div><label>Block length<select id="length"><option>4 weeks</option><option>6 weeks</option><option>8 weeks</option></select></label></div></div><div class="row"><div><label>Training days per week<select id="frequency"><option>3 days</option><option>4 days</option><option selected>5 days</option><option>6 days</option></select></label></div><div><label>Training experience<select id="experience"><option value="new">Newer lifter</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></label></div></div><label>Known sticking point<select id="weakpoint"><option value="auto">Let ASCEND choose from priority</option><option value="none">No specific sticking point</option><option value="squat_bottom">Squat · out of the hole</option><option value="squat_forward">Squat · chest falls / hips rise</option><option value="bench_chest">Bench · off the chest</option><option value="bench_lockout">Bench · mid-range / lockout</option><option value="dead_floor">Deadlift · off the floor</option><option value="dead_lockout">Deadlift · mid-shin to lockout</option></select></label><button class="primary" style="margin-top:14px" onclick="generate()">GENERATE COACHING BLOCK</button><div class="toast" id="generateNote">ASCEND will select a secondary lift based on your priority, sticking point and training frequency.</div></div>
@@ -55,8 +55,8 @@ input,select{width:100%;background:#0c120e;color:white;border:1px solid var(--li
 <section id="progressPage" class="hidden"><div class="page-heading"><div><div class="eyebrow">YOUR PERFORMANCE</div><h1>Progress</h1></div><button class="help-btn" onclick="openHelp('progressPage')" aria-label="Help with Progress">?</button></div>
 <div class="stats"><div class="stat"><span>SETS LOGGED</span><strong id="progressSets">0</strong><span>RECORDED SETS</span></div><div class="stat"><span>TRAINING VOLUME</span><strong id="progressVolume">0</strong><span>KG · LOGGED</span></div><div class="stat"><span>SESSIONS</span><strong id="progressSessions">0</strong><span>IN THIS LOG</span></div></div>
 <div class="panel"><div class="eyebrow">ESTIMATED STRENGTH</div><h2>Lift estimates</h2><p class="small muted">Based on your current starting figures. Logged-set estimates will appear when competition-lift sets are recorded.</p><div id="progressLifts" class="stats"></div></div>
-<div class="panel"><div class="eyebrow">RECENT TRAINING</div><h2>Latest logged sets</h2><div id="recentLogs" class="small muted">Your saved sets will appear here.</div></div>
-<div class="panel"><div class="eyebrow">TRAINING HISTORY</div><p class="small muted" style="margin-bottom:0">V9 keeps your training history in this browser. Cloud accounts and cross-device sync are not connected in this version.</p></div>
+<div class="panel"><div class="eyebrow">ESTIMATED 1RM TREND</div><h2>Strength over time</h2><p class="small muted">Based on logged competition-lift sets (Epley estimate). Log more sessions to build your trend.</p><div id="strengthTrend" style="min-height:150px;overflow:hidden"></div></div>\n<div class="panel"><div class="eyebrow">RECENT TRAINING</div><h2>Latest logged sets</h2><div id="recentLogs" class="small muted">Your saved sets will appear here.</div></div>
+<div class="panel"><div class="eyebrow">YOUR DATA</div><h2>Saved on this device</h2><p class="small muted">Your profile and workout log are stored locally in this browser. There is no ASCEND cloud account or cross-device sync in this version. Clearing browser data may erase your records.</p><button class="secondary" style="width:100%" onclick="exportAscendData()">EXPORT MY DATA (JSON)</button><div id="dataExportNote" class="toast"></div></div>
 </section>
 <section id="competePage" class="hidden"><div class="page-heading"><div><div class="eyebrow">COMPETITION CENTRE</div><h1>Compete</h1></div><button class="help-btn" onclick="openHelp('competePage')" aria-label="Help with Compete">?</button></div>
 <div class="panel"><div class="eyebrow">IPF GL POINTS</div><h2>GoodLift calculator</h2><p class="small muted">Use the official calculator from the GoodLift team. It supports bodyweight, men/women, Classic/Equipped and three-lift/bench-only scoring.</p><div class="goodlift-frame"><iframe title="Official GoodLift IPF GL calculator" src="https://goodlift.info/public/gl-calc/gl-calc.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="secondary" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://goodlift.info/public/gl-calc/gl-calc.html" target="_blank" rel="noopener">OPEN OFFICIAL GOODLIFT CALCULATOR ↗</a><p class="small muted" style="margin-bottom:0">The calculator is provided by GoodLift; if it cannot display inside ASCEND, use the link above.</p></div>
@@ -69,7 +69,7 @@ input,select{width:100%;background:#0c120e;color:white;border:1px solid var(--li
 </section>
 <section id="profilePage" class="hidden"><div class="page-heading"><div><div class="eyebrow">ATHLETE SETTINGS</div><h1>Profile</h1></div><button class="help-btn" onclick="openHelp('profilePage')" aria-label="Help with Profile">?</button></div>
 <div class="panel"><div class="eyebrow">ATHLETE PROFILE</div><h2 style="margin-top:8px">Your details</h2><input id="profileHeight" type="hidden"><input id="profileWeight" type="hidden"><p class="muted small">Your measurements help organise your training. Gender is optional and does not automatically change your programme.</p><div class="row"><div><label>Age<input id="profileAge" type="number" min="13" max="99" placeholder="Years"></label></div><div><label>Gender category (optional)<select id="profileGender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option></select></label></div></div><div class="row"><div><label>Height units<select id="heightUnit" onchange="renderMeasurementInputs()"><option value="ft">Feet + inches</option><option value="cm">Centimetres</option></select></label></div><div><label>Bodyweight units<select id="weightUnit" onchange="renderMeasurementInputs()"><option value="st">Stone + pounds</option><option value="kg">Kilograms</option></select></label></div></div><div id="measurementInputs" class="row"></div><button class="secondary" style="width:100%;margin-top:12px" onclick="saveProfile()">SAVE ATHLETE PROFILE</button><div class="toast" id="profileNote"></div><button class="secondary" style="width:100%;margin-top:10px" onclick="replayTour()">REPLAY INTRO TUTORIAL</button></div>
-<div class="eyebrow">OPTIONAL EXTRAS</div><h2>ASCEND Pro</h2>
+<div class="panel"><div class="eyebrow">PRIVACY & DATA</div><h2>Your training data stays in this browser</h2><p class="small muted">ASCEND V10 stores your profile, settings and training logs in local browser storage on this device. This prototype does not provide cloud sync or a user account. Anyone with access to this browser profile may be able to view its saved app data. Export a backup before clearing browser data or changing devices.</p><button class="secondary" style="width:100%" onclick="exportAscendData()">EXPORT MY DATA (JSON)</button><p class="small muted" style="margin-bottom:0">ASCEND does not currently offer a server-side account deletion or cloud-data deletion control because cloud accounts are not connected.</p></div>\n<div class="eyebrow">OPTIONAL EXTRAS</div><h2>ASCEND Pro</h2>
 <div class="panel" style="border-color:#59753c"><div class="eyebrow" style="color:var(--green)">ASCEND PRO</div><div style="font-size:34px;font-weight:950;margin:8px 0">£0.99<span class="muted" style="font-size:13px;font-weight:600"> / month</span></div><p class="small muted">Support ASCEND and personalise your training experience. Coaching stays free for everyone.</p><ul class="small"><li>Custom app themes</li><li>Custom dashboard layouts</li><li>Advanced PR charts and record history</li><li>Expanded progress reports</li><li>Exportable training reports</li></ul><button class="primary" onclick="proNotice()">PRO COMING SOON</button><div id="proNote" class="toast"></div></div>
 <div class="panel"><div class="eyebrow">ASCEND PROMOTIONS</div><h2 style="margin-top:8px">Get your account featured</h2><p class="small muted">Affordable paid shoutouts for lifters building their Instagram or TikTok audience. All submissions are reviewed; promotion does not guarantee followers or engagement.</p><div class="row"><div><b>Story shoutout</b><div class="muted small">One platform</div></div><b>£0.99</b></div><div class="row" style="margin-top:12px"><div><b>Instagram + TikTok stories</b><div class="muted small">Both platforms</div></div><b>£1.49</b></div><div class="row" style="margin-top:12px"><div><b>Dedicated post</b><div class="muted small">One platform</div></div><b>£2.49</b></div><label>Your social username<input id="promoHandle" placeholder="@yourusername"></label><label>Platform<select id="promoPlatform"><option>Instagram</option><option>TikTok</option><option>Instagram + TikTok</option></select></label><label>Short description<textarea id="promoBio" rows="3" style="width:100%;background:#0c120e;color:white;border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:6px" placeholder="Tell us about your lifting account"></textarea></label><button class="secondary" style="width:100%;margin-top:12px" onclick="submitPromo()">SUBMIT PROMOTION REQUEST</button><div id="promoNote" class="toast"></div></div>
 <div class="panel"><div class="eyebrow">COMING LATER</div><h2 style="margin-top:8px">ASCEND Clothing</h2><p class="small muted" style="margin-bottom:0">Training apparel and accessories from the ASCEND brand. Future concept — not available to order in this prototype.</p></div>
@@ -299,4 +299,127 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<script>
+/* ASCEND public-beta additions: progress trends, exercise guidance and data export. */
+(function(){
+  const $a=id=>document.getElementById(id);
+  const originalShowPage=window.showPage;
+  if(typeof originalShowPage==='function'){
+    window.showPage=function(page){
+      originalShowPage(page);
+      if(page==='progressPage') setTimeout(renderStrengthTrend,0);
+    };
+  }
+
+  window.exportAscendData=function(){
+    try{
+      const raw=localStorage.getItem('ascend_v10_state')||localStorage.getItem('ascend_v10_onboarding')||'';
+      const keys=[];
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);
+        if(k && k.toLowerCase().includes('ascend')) keys.push(k);
+      }
+      const payload={exportedAt:new Date().toISOString(),notice:'Keep this file private. It may contain personal training information.',items:{}};
+      keys.forEach(k=>payload.items[k]=localStorage.getItem(k));
+      if(!keys.length && typeof logs!=='undefined'){
+        payload.trainingLog=logs;
+        payload.exerciseData=exerciseData;
+      }
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='ascend-training-backup.json';
+      document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+      const note=$a('dataExportNote');if(note)note.textContent='Backup downloaded. Store it somewhere private.';
+    }catch(e){
+      const note=$a('dataExportNote');if(note)note.textContent='Export failed in this browser. Try again or check browser download permissions.';
+    }
+  };
+
+  function renderStrengthTrend(){
+    const target=$a('strengthTrend');if(!target)return;
+    const defs=[['Squat','Competition Squat'],['Bench','Competition Bench Press'],['Deadlift','Competition Deadlift']];
+    const series=defs.map(([label,name])=>{
+      const rows=(Array.isArray(logs)?logs:[]).filter(x=>x.name===name&&Number(x.weight)>0&&Number(x.reps)>0&&Number(x.reps)<=10)
+        .sort((a,b)=>Number(a.date)-Number(b.date));
+      return {label,rows:rows.map(x=>({date:new Date(Number(x.date)||Date.now()).toLocaleDateString(),value:Number(x.weight)*(1+Number(x.reps)/30)}))};
+    });
+    const available=series.filter(s=>s.rows.length);
+    if(!available.length){target.innerHTML='<p class="small muted">No competition-lift sets logged yet. Once you log squat, bench or deadlift sets, your estimated 1RM trend will appear here.</p>';return;}
+    const W=320,H=150,L=34,R=10,T=12,B=26;
+    const vals=available.flatMap(s=>s.rows.map(x=>x.value));
+    let min=Math.floor(Math.min(...vals)/5)*5,max=Math.ceil(Math.max(...vals)/5)*5;
+    if(max===min)max=min+5;
+    const x=i=>L+(available.length===1?0:i)*(W-L-R)/Math.max(1,available.length-1);
+    const y=v=>T+(max-v)*(H-T-B)/(max-min);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Estimated one rep max trend chart">`;
+    [0,.5,1].forEach(t=>{const yy=T+t*(H-T-B),v=max-t*(max-min);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#304036" stroke-dasharray="3 4"/><text x="2" y="${yy+4}" fill="#9aa79e" font-size="9">${v.toFixed(0)}</text>`});
+    const palette=['#b5ff3b','#62c9ff','#ffbd59'];
+    available.forEach((s,idx)=>{
+      const pts=s.rows.map((p,i)=>`${x(i)},${y(p.value)}`).join(' ');
+      svg+=`<polyline points="${pts}" fill="none" stroke="${palette[idx]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s.rows.forEach((p,i)=>{svg+=`<circle cx="${x(i)}" cy="${y(p.value)}" r="3.5" fill="${palette[idx]}"><title>${s.label}: ${p.value.toFixed(1)} kg · ${p.date}</title></circle>`});
+    });
+    svg+='</svg><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#9aa79e">';
+    available.forEach((s,idx)=>svg+=`<span><b style="color:${palette[idx]}">●</b> ${s.label}</span>`);
+    svg+='</div><p class="small muted">Estimates are calculated from logged reps and load; they are not tested maxes.</p>';
+    target.innerHTML=svg;
+  }
+
+  const cues={
+    'Squat':'Brace your trunk, keep the whole foot planted and control the descent. Use a depth and load you can repeat consistently.',
+    'Bench':'Set a stable upper-back position, keep your feet planted and lower the bar under control. Use safeties or a competent spotter.',
+    'Deadlift':'Brace before each rep, keep the bar close and push the floor away. Reset between reps if your position changes.',
+    'Row':'Keep your torso stable and move through a controlled range. Avoid using momentum to finish reps.',
+    'Press':'Keep wrists stacked and ribs controlled. Use a range of motion that remains comfortable and repeatable.',
+    'Curl':'Keep the upper arm steady and control both the lifting and lowering phases.',
+    'Pulldown':'Start with shoulders controlled, pull towards the upper chest and avoid swinging your torso.',
+    'Leg Press':'Keep your pelvis supported against the pad and use a depth you can control without your lower back rounding.',
+    'default':'Use a controlled range of motion, choose a load you can manage with consistent technique and stop if you feel pain.'
+  };
+  function guidanceFor(name){
+    const n=(name||'').toLowerCase();
+    if(n.includes('squat'))return cues.Squat;
+    if(n.includes('bench')||n.includes('chest press'))return cues.Bench;
+    if(n.includes('deadlift')||n.includes('rdl'))return cues.Deadlift;
+    if(n.includes('row'))return cues.Row;
+    if(n.includes('press'))return cues.Press;
+    if(n.includes('curl'))return cues.Curl;
+    if(n.includes('pulldown'))return cues.Pulldown;
+    if(n.includes('leg press'))return cues['Leg Press'];
+    return cues.default;
+  }
+  const css=document.createElement('style');
+  css.textContent='.exercise-guide{margin:8px 0 12px;padding:12px;border:1px solid #304036;border-radius:12px;background:#111a14}.exercise-guide b{color:#b5ff3b}.exercise-guide p{margin:6px 0 0;font-size:12px;color:#9aa79e}';
+  document.head.appendChild(css);
+  const oldChoose=window.chooseExercise;
+  if(typeof oldChoose==='function'){
+    window.chooseExercise=function(name){
+      oldChoose(name);
+      const prescription=$a('exercisePrescription');
+      if(prescription){
+        let guide=$a('exerciseGuide');
+        if(!guide){guide=document.createElement('div');guide.id='exerciseGuide';guide.className='exercise-guide';prescription.insertAdjacentElement('afterend',guide);}
+        guide.innerHTML='<b>TECHNIQUE NOTES</b><p>'+guidanceFor(name)+'</p><p>These are general cues, not a substitute for coaching or an exercise-specific demonstration.</p>';
+      }
+    };
+  }
+
+  // Ensure the app tells users when local persistence is unavailable.
+  try{
+    const test='ascend_storage_test';
+    localStorage.setItem(test,'1');localStorage.removeItem(test);
+  }catch(e){
+    const home=$a('home');
+    if(home){
+      const warning=document.createElement('div');warning.className='panel';
+      warning.style.borderColor='#b87935';
+      warning.innerHTML='<b>Storage is blocked in this browser.</b><p class="small muted">Your workout history may not save. Enable site storage or open ASCEND in a standard browser.</p>';
+      home.prepend(warning);
+    }
+  }
+  window.addEventListener('load',renderStrengthTrend);
+})();
+</script>
+
 </body></html>
