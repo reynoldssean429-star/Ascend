@@ -1,19 +1,17 @@
-ASCEND PWA — V10 HEADER FIXED
+ASCEND PWA — LANDING PAGE UPDATE
 
-CONTENTS
-- index.html: the ASCEND V10 app
-- manifest.webmanifest: installable app metadata
-- sw.js: app-shell offline caching
-- icons/: Android/PWA launcher icons
+Files in this package:
+- index.html: public landing/download page
+- app.html: the existing ASCEND training app
+- manifest.webmanifest: installs ASCEND directly into app.html
+- sw.js: caches the landing page and app for offline loading
+- icon-192.png and icon-512.png: app icons
 
-INSTALL ON ANDROID
-1. Upload the contents of this folder to a static web host that serves HTTPS.
-2. Open the HTTPS address in Chrome on Android.
-3. Open Chrome's menu and choose "Install app" or "Add to Home screen".
-4. Launch ASCEND from the new home-screen icon.
+DEPLOY
+Upload all six files to the ROOT of the existing GitHub Pages repository, replacing the previous versions. Keep the filenames exactly as shown.
 
-IMPORTANT
-- HTTPS hosting is required for service workers and reliable PWA installation.
-- Athlete data is currently saved in browser local storage on that device/browser. It is not synced to an account or cloud and can be lost if browser data is cleared.
-- Some external features (such as embedded third-party pages and live listings) require an internet connection.
-- This is a PWA prototype, not yet a signed Play Store APK/AAB.
+LIVE SITE
+https://reynoldssean429-star.github.io/Ascend/
+
+NOTES
+The landing page offers Android install prompting when supported and device-specific instructions for iPhone/iPad. The app itself opens at app.html when installed. Existing app data remains browser-local; this update does not add cloud sync or cross-device data transfer.
